@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+# Pull requests run with a read-only token and no secrets (the repository has none).
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
