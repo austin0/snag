@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/dashboard.png" alt="The Snag dashboard: a setup checklist with every step done, two connected browsers, and recent code emails from GitHub, Microsoft and Amazon" width="760">
+  <img src="docs/images/dashboard.png" alt="The Snag dashboard: two connected browsers, and recent code emails from GitHub, Microsoft and Amazon with the codes Snag found" width="720">
 </p>
 
 Sign in somewhere, and the code it emails you is on your clipboard a few seconds later, with a
@@ -29,11 +29,11 @@ anywhere else.
 
 ## How it works
 
-```
-Gmail ──filter forwards a copy──▶ snag-k3x9q2@yourdomain.com ──▶ Snag Worker
-                                                                     │ WebSocket
-                                         Chrome extension ◀──────────┘
-                                         clipboard · notification · auto-paste
+```mermaid
+flowchart LR
+  inbox["Your inbox<br>(Gmail filter)"] -- "forwards a copy" --> addr["snag-k3x9q2@yourdomain.com"]
+  addr --> worker["Snag Worker<br>(your Cloudflare account)"]
+  worker -- "WebSocket" --> ext["Chrome extension<br>clipboard · notification · auto-paste"]
 ```
 
 - Your inbox keeps receiving everything as normal. A filter forwards a **copy** of code emails to a
