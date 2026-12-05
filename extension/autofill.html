@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>Snag: auto-paste</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { max-inline-size: 32rem; margin-inline: auto; padding: 3rem 1rem; }
+    h1 { font-size: 1.375rem; }
+    ul { padding-inline-start: 1.25rem; }
+    .actions { display: flex; gap: 0.75rem; margin-block-start: 1.5rem; }
+    .actions button {
+      font: inherit; font-size: 13px; font-weight: 500; padding: 0 0.875rem; block-size: 32px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--hover); color: var(--fg);
+    }
+    .actions button.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); font-weight: 500; }
+    #msg { margin-block-start: 1.25rem; min-block-size: 1.4em; }
+  </style>
+</head>
+<body>
+  <h1>Auto-paste codes?</h1>
+  <p>When a code arrives, Snag can type it straight into the code box on the page you're looking at:</p>
+  <ul>
+    <li>Only when the code came from that site: a GitHub code on github.com, never anywhere else.</li>
+    <li>Never over something you've already typed.</li>
+    <li>The code is still copied to your clipboard either way.</li>
+  </ul>
+  <p>Chrome will ask to let Snag read the page you're on. Snag only looks at it at the moment a code arrives, to find the code box.</p>
+  <div class="actions" id="actions">
+    <button type="button" class="primary" id="on">Turn on auto-paste</button>
+    <button type="button" id="off">Not now</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <script src="autofill-page.js"></script>
+</body>
+</html>

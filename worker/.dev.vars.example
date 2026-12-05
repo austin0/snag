@@ -1,0 +1,22 @@
+# The Deploy to Cloudflare button asks for the uncommented values below. In production they are
+# Worker secrets (Settings > Variables and Secrets, or: wrangler secret put <NAME>).
+# For local development, copy this file to .dev.vars.
+
+# A private address Snag receives copies of your code emails on. Make it hard to guess
+# (e.g. snag-k3x9q2@yourdomain.com) and route it to this Worker in Email Routing.
+INGEST_ADDRESSES=snag-change-me@example.com
+# The inbox that forwards to it. Mail from anyone else is ignored.
+FORWARDERS=you@gmail.com
+
+# Set after deploying, once Cloudflare Access protects the dashboard (/dashboard walks you through it):
+# ACCESS_TEAM=yourteam.cloudflareaccess.com
+# ACCESS_AUD=
+
+# Optional.
+# Catch-all mode only: Snag forwards every email on a domain to these before reading it.
+# FORWARD_TO=you@gmail.com
+# BACKUP_TO=backup@outlook.com
+# A shared key for scripts (64 hex characters: openssl rand -hex 32).
+# AUTH_TOKEN=
+# Only if you build the extension with your own manifest key.
+# EXTENSION_ID=

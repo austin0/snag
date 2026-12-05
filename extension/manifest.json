@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Snag",
+  "version": "0.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6ek3msH0M+zvWboXFf4MRORAZxVTH5lCtqCKpbzMQdD/xCcOVqb6Krs9NZDyrtpOqwgi+mVwhyhRGQuBs4rIKHowcEwAFjV9vlenGZJfwuPjReb6EIv6Cfpx1oFWT7+G66bTXjJrbwKzhUn+RIFFaTVR1XYSeuBtZsPU49mpJwYWnoMg3sBHB5czwKbm92d+uUgmfCyARLv5iEoUkKHpKCdsoN9JgHAZv1dT1pW3YyvXX3RMoLLsTJv/5McEcqUInNiQYyfJCh6rP0HTnjcWJlqoP0SgjY+uOTwiG1rqfzp+K6Y0pvdE5h4jQua7cM7oMeuUGLUw5NFwXbMyUwOUIQIDAQAB",
+  "description": "Copies MFA codes from your catch-all domain to the clipboard the moment they arrive.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "offscreen",
+    "notifications",
+    "storage",
+    "alarms",
+    "clipboardWrite",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "pair.html",
+        "autofill.html"
+      ],
+      "matches": [
+        "https://*/*"
+      ]
+    }
+  ]
+}

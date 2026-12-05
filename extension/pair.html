@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>Connect Snag</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { max-inline-size: 30rem; margin-inline: auto; padding: 3rem 1rem; }
+    h1 { font-size: 1.375rem; }
+    .origin { font: 600 1.0625rem ui-monospace, monospace; overflow-wrap: anywhere; }
+    .actions { display: flex; gap: 0.75rem; margin-block-start: 1.5rem; }
+    .actions button {
+      font: inherit; font-size: 13px; font-weight: 500; padding: 0 0.875rem; block-size: 32px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--hover); color: var(--fg);
+    }
+    .actions button.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); font-weight: 500; }
+    .warn { color: var(--muted); font-size: 0.8125rem; }
+    #msg { margin-block-start: 1.25rem; min-block-size: 1.4em; }
+  </style>
+</head>
+<body>
+  <h1>Connect Snag?</h1>
+  <div id="ask" hidden>
+    <p>Send your sign-in codes from this Snag server to this browser:</p>
+    <p class="origin" id="origin"></p>
+    <p class="warn">Only continue if you just clicked <strong>Connect</strong> on your own Snag dashboard at this address.</p>
+    <div class="actions">
+      <button type="button" class="primary" id="connect">Connect</button>
+      <button type="button" id="cancel">Cancel</button>
+    </div>
+  </div>
+  <p id="msg" role="status"></p>
+  <script src="pair.js"></script>
+</body>
+</html>

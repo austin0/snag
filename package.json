@@ -1,0 +1,8 @@
+{
+  "name": "snag",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm --prefix worker test && node --test extension-tests/*.test.mjs"
+  }
+}

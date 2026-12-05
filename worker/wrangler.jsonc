@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "snag",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "durable_objects": {
+    "bindings": [{ "name": "HUB", "class_name": "CodeHub" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CodeHub"] }]
+  // Everything specific to your account is a secret (see .dev.vars.example); the Deploy to
+  // Cloudflare button asks for them. To serve Snag on your own domain, add to your copy:
+  //   "routes": [{ "pattern": "snag.yourdomain.com", "custom_domain": true }]
+}

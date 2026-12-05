@@ -1,0 +1,23 @@
+name: Release
+
+# Push a tag like v0.2.0 to publish the extension as a zip on the Releases page.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the manifest version matches the tag
+        run: |
+          v=$(node -p "require('./extension/manifest.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "manifest.json is $v but the tag is $GITHUB_REF_NAME"; exit 1; }
+      - run: cd extension && zip -r "../snag-extension-$GITHUB_REF_NAME.zip" . -x '.*'
+      - run: gh release create "$GITHUB_REF_NAME" "snag-extension-$GITHUB_REF_NAME.zip" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

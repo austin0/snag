@@ -1,0 +1,31 @@
+/* Shared by every extension page. Same design tokens as mailroom and the Snag dashboard (dark). */
+:root {
+  color-scheme: dark;
+  --bg: #0e0f0e; --bg-subtle: #121312; --surface: #161716; --surface-2: #1c1d1c; --surface-3: #242524;
+  --line: #262826; --border-strong: #353735;
+  --fg: #ecedea; --muted: #a3a59f; --subtle: #8a8c86;
+  --accent: #b8f05a; --accent-fg: #142004;
+  /* Older names the pages use: */
+  --hover: var(--surface-2); --border: var(--border-strong); --link: var(--fg);
+  --ok: #5bd49a; --warn: #e7b14a; --bad: #f07171; --focus: rgb(184 240 90 / 0.55);
+  accent-color: var(--accent);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0; font-size: 14px; line-height: 1.45; color: var(--fg); background: var(--bg);
+  -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01";
+}
+::selection { background: rgb(184 240 90 / 0.12); }
+a { color: var(--fg); text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+code, .code { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; }
+input:not([type="checkbox"]) { background: var(--bg-subtle) !important; border-color: var(--line) !important; }
+input:not([type="checkbox"]):focus-visible { outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 2px var(--focus); }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+button.link {
+  background: none; border: 0; padding: 0.25rem 0; min-block-size: 24px;
+  color: var(--link); cursor: pointer; font: inherit; font-size: 0.75rem;
+}
+button.link:hover { text-decoration: underline; }

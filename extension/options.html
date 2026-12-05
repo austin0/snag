@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>Snag settings</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { max-inline-size: 32rem; margin-inline: auto; padding: 2.5rem 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; margin-block-end: 1.25rem; }
+    label { font-weight: 600; }
+    input {
+      font: inherit; font-size: 13px; padding: 0 0.625rem; block-size: 32px; box-sizing: border-box;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--fg);
+    }
+    input:user-invalid { border-color: var(--bad); }
+    .hint { color: var(--muted); font-size: 0.75rem; }
+    .error { color: var(--bad); font-size: 0.75rem; }
+    .error:empty { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .actions button {
+      font: inherit; font-size: 13px; font-weight: 500; padding: 0 0.875rem; block-size: 32px; border-radius: 6px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--hover); color: var(--fg);
+    }
+    .actions button[type="submit"], .actions button.primary { background: var(--fg); border-color: var(--fg); color: var(--bg); font-weight: 500; }
+    details { margin-block-start: 1.5rem; }
+    summary { cursor: pointer; font-weight: 600; padding-block: 0.5rem; }
+    details form { margin-block-start: 1rem; }
+    #msg, #autofill-msg { margin-block-start: 1rem; min-block-size: 1.4em; }
+    h2 { margin-block-start: 2.5rem; font-size: 1.125rem; }
+    h3 { margin-block: 1.5rem 0.25rem; font-size: 0.9375rem; }
+    .check { display: flex; align-items: center; gap: 0.5rem; }
+    .check input { inline-size: 1.125rem; block-size: 1.125rem; margin: 0; }
+    .check label { font-weight: 600; padding-block: 0.5rem; }
+    #pairings { padding: 0; list-style: none; }
+    #pairings li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Snag</h1>
+  <h2 id="connect-title">Connect</h2>
+  <p>Open your Snag dashboard, sign in, and click <strong>Connect</strong>. This browser gets its own key; nothing to copy.</p>
+  <form id="open-form" aria-labelledby="connect-title" novalidate>
+    <div class="field">
+      <label for="relay">Your Snag address</label>
+      <input id="relay" name="relay" type="url" required pattern="https://.+" placeholder="https://snag.yourdomain.com"
+             autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false" aria-describedby="relay-error">
+      <span id="relay-error" class="error"></span>
+    </div>
+    <div class="actions">
+      <button type="submit" class="primary">Open the dashboard</button>
+      <button type="button" id="test">Send test code</button>
+    </div>
+  </form>
+  <p id="status-line" class="hint"></p>
+  <details>
+    <summary>Manual setup (shared token)</summary>
+  <form id="form" aria-label="Manual setup" novalidate>
+    <div class="field">
+      <label for="url">Worker URL</label>
+      <input id="url" name="url" type="url" required pattern="https://.+"
+             placeholder="https://snag.you.workers.dev"
+             autocomplete="url" autocorrect="off" autocapitalize="none" spellcheck="false"
+             aria-describedby="url-hint url-error" enterkeyhint="next">
+      <span id="url-hint" class="hint">Must start with https://</span>
+      <span id="url-error" class="error"></span>
+    </div>
+    <div class="field">
+      <label for="token">Auth token</label>
+      <input id="token" name="token" type="password" required
+             autocomplete="current-password" autocorrect="off" autocapitalize="none" spellcheck="false"
+             aria-describedby="token-hint token-error" enterkeyhint="done">
+      <span id="token-hint" class="hint">The AUTH_TOKEN secret you set on the Worker. Stored in this browser only.</span>
+      <span id="token-error" class="error"></span>
+    </div>
+    <div class="actions">
+      <button type="submit">Save and connect</button>
+    </div>
+  </form>
+  </details>
+  <p id="msg" role="status"></p>
+
+  <h2 id="autofill-title">Auto-fill</h2>
+  <form id="autofill-form" aria-labelledby="autofill-title">
+    <div class="check">
+      <input type="checkbox" id="autofill" name="autofill" aria-describedby="autofill-hint">
+      <label for="autofill">Fill codes into the page I'm on</label>
+    </div>
+    <p id="autofill-hint" class="hint">
+      Only when the code comes from that site, for example a GitHub code on github.com. Codes are always
+      copied too. Turning this on asks Chrome to let the extension read the page you're on when a code arrives.
+    </p>
+  </form>
+  <h3>Approved pairings</h3>
+  <p class="hint">Senders allowed to fill on a different site, added when you click "Fill on … and remember".</p>
+  <ul id="pairings"></ul>
+  <p id="autofill-msg" role="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>
