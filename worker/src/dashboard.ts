@@ -193,14 +193,14 @@ ${STYLE}</style>
               Copy your Snag address:
               <div class="copyrow"><code id="intake">…</code><span class="tip" role="status"></span><button type="button" class="btn ghost sm" data-copy="intake" aria-label="Copy your Snag address"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg> Copy</button></div>
               In Gmail, open <a id="gmail-settings" href="https://mail.google.com/mail/#settings/fwdandpop" target="_blank" rel="noopener noreferrer">Settings → Forwarding and POP/IMAP</a>
-              → <strong>Add a forwarding address</strong> → paste → <strong>Next</strong> → <strong>Proceed</strong>.
+              → <strong>Add a forwarding address</strong> (or the box after <strong>Forward a copy of incoming mail to</strong>) → paste → <strong>Next</strong> → <strong>Proceed</strong>.
             </div></li>
             <li><div>
               Gmail sends Snag a confirmation code, and Snag puts it on your clipboard.
               <div id="confirm" class="confirm" role="status" aria-live="polite">Waiting for Gmail's code…</div>
             </div></li>
             <li><div>
-              Leave forwarding on <strong>Disable forwarding</strong>, so only the filter forwards. Copy the filter words:
+              <strong>Gmail turns on forwarding of all your mail once the address is confirmed.</strong> Switch it back to <strong>Disable forwarding</strong> and click <strong>Save Changes</strong>, so only the filter forwards. Then copy the filter words:
               <div class="copyrow"><code id="query">${GMAIL_QUERY}</code><span class="tip" role="status"></span><button type="button" class="btn ghost sm" data-copy="query" aria-label="Copy filter words"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg> Copy</button></div>
               In Gmail's search bar, open <strong>Show search options</strong> → paste into <strong>Has the words</strong> →
               <strong>Create filter</strong> → tick <strong>Forward it to</strong> your Snag address → <strong>Create filter</strong>.

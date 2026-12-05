@@ -98,8 +98,10 @@ From there the dashboard's checklist takes over.
    sends a test code to your clipboard, and brings you back. Do the same in each browser you use.
 2. **Forward code emails.** Add your private address as a forwarding address in Gmail. Gmail emails
    Snag a confirmation code, which lands on your clipboard: paste it into Gmail's **Verify** box.
-   Then create the filter with the words the dashboard gives you. Leave Gmail's main forwarding
-   setting on **Disable forwarding**, so only the filter forwards. The step turns green when the
+   Gmail then switches on forwarding of **all** your mail to Snag by itself (a pink "You are
+   forwarding your emails" banner appears): set it back to **Disable forwarding** and **Save
+   Changes**. Then create the filter with the words the dashboard gives you, so only code emails
+   are forwarded. The step turns green when the
    first code email arrives through the filter.
 3. **Auto-paste** (optional). Lets Snag type codes into the sign-in page when the code came from
    that site.
